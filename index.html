@@ -1,453 +1,82 @@
-<!DOCTYPE html>
-<html lang="en"><head>
+<!doctype html>
+<html lang="de">
+<head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
-  <title>Cayvera Metabolic Daily</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cayvera Metabolic Daily – Nahrungsergänzung mit Zink, Chrom und Cayenne. Eine Kapsel täglich.">
+  <meta name="theme-color" content="#11100e">
+  <title>Cayvera Metabolic Daily | Eine einfache tägliche Routine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    
-    html {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      height: 100%;
-      background-color: #f0f0f0;
-    }
-    body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      width: 100%;
-      box-sizing: border-box;
-      background-image: url("https://s3.eu-central-2.wasabisys.com/w.storage.screenshotapi.net/paid/getcayvera_com_uk_en_gb__7bb014c57851.png");
-      background-size: cover;
-      background-position: center top;
-      background-repeat: no-repeat;
-      background-attachment: scroll;
-      background-color: #f0f0f0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    }
-    
-    @media (max-width: 480px) {
-      body {
-        background-image: url("https://s3.eu-central-2.wasabisys.com/w.storage.screenshotapi.net/paid/getcayvera_com_uk_en_gb__802eab36bd29.png") !important;
-        background-size: cover !important;
-        background-position: center top !important;
-        background-attachment: scroll;
-      }
-    }
+    :root{--bg:#11100e;--panel:#1b1916;--panel2:#211e19;--orange:#f07832;--orange2:#ff914b;--cream:#f6eadb;--muted:#c5b7a8;--line:rgba(246,234,219,.13);--green:#b9c69a}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font-family:'DM Sans',Arial,sans-serif}
+    body{background:radial-gradient(ellipse at 18% 35%,rgba(240,120,50,.16),transparent 42%),radial-gradient(ellipse at 88% 8%,rgba(240,120,50,.08),transparent 32%),var(--bg)}
+    a{color:inherit}.page{min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+    .top{height:66px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,76px);border-bottom:1px solid var(--line);background:rgba(17,16,14,.72);backdrop-filter:blur(12px)}
+    .wordmark{font-family:Manrope,sans-serif;font-size:22px;font-weight:800;letter-spacing:1.7px;color:var(--cream)}.wordmark span{color:var(--orange)}
+    .top-note{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+    main{width:min(1180px,100%);margin:auto;flex:1;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(24px,4vw,62px);padding:38px 34px 30px}
+    .visual{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
+    .visual:before{content:"";position:absolute;width:min(82%,470px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(240,120,50,.22),rgba(240,120,50,.035) 62%,transparent 72%);filter:blur(5px)}
+    .hero-img{position:relative;display:block;width:100%;max-width:570px;height:auto;object-fit:contain;border-radius:18px;filter:drop-shadow(0 25px 45px rgba(0,0,0,.4))}
+    .content{max-width:540px;padding:12px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--orange2);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+    .eyebrow:before{content:"";width:23px;height:1px;background:var(--orange)}
+    h1{font-family:Manrope,sans-serif;font-size:clamp(34px,4vw,53px);line-height:1.08;letter-spacing:-1.8px;margin:0 0 16px;font-weight:800;color:#fff8f0}
+    h1 em{font-style:normal;color:var(--orange2)}
+    .intro{font-size:16px;line-height:1.65;color:var(--muted);margin:0 0 21px;max-width:510px}
+    .facts{display:grid;gap:11px;margin:0 0 23px;padding:0;list-style:none}
+    .facts li{display:flex;align-items:flex-start;gap:11px;font-size:14px;line-height:1.45;color:#eee1d3}
+    .check{flex:0 0 20px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(240,120,50,.15);color:var(--orange2);font-size:12px;font-weight:800;margin-top:1px}
+    .ingredient-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 23px}
+    .ingredient{border:1px solid rgba(240,120,50,.34);background:rgba(240,120,50,.07);border-radius:999px;padding:7px 12px;color:#f4c7a7;font-size:12px;font-weight:700}
+    .cta{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;max-width:440px;min-height:60px;padding:15px 22px;border-radius:999px;text-decoration:none;text-align:center;background:linear-gradient(110deg,var(--orange),var(--orange2));color:#21130c;font-family:Manrope,sans-serif;font-size:16px;font-weight:800;box-shadow:0 12px 30px rgba(240,120,50,.23);transition:transform .2s,box-shadow .2s}
+    .cta:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(240,120,50,.32)}.cta .arrow{font-size:20px;line-height:1}
+    .micro{font-size:11px;color:#a99a8b;margin:10px 0 0;max-width:440px;text-align:center;line-height:1.5}
+    .trust{display:flex;flex-wrap:wrap;gap:14px 20px;margin-top:22px;padding-top:17px;border-top:1px solid var(--line);color:#cbbcae;font-size:12px}
+    .trust span{display:flex;align-items:center;gap:7px}.trust b{color:var(--green);font-size:14px}
+    .details{width:min(1180px,calc(100% - 68px));margin:0 auto 22px;padding:15px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);display:flex;justify-content:space-between;gap:16px;align-items:center}
+    .details strong{font-size:13px;color:#f8e9da}.details small{font-size:12px;color:var(--muted);line-height:1.5}
+    footer{padding:13px 24px 18px;text-align:center;color:#8f8378;font-size:10px;line-height:1.6;border-top:1px solid rgba(246,234,219,.07)}
+    @media(max-width:850px){.top{height:58px}.top-note{font-size:10px}main{grid-template-columns:1fr;gap:8px;padding:22px 22px 22px}.visual{order:0}.hero-img{max-width:470px;width:86%;max-height:36vh;object-fit:contain}.content{order:1;margin:0 auto;text-align:center;padding:6px 0 8px}.eyebrow{margin-bottom:11px}h1{font-size:clamp(32px,8vw,44px);letter-spacing:-1.2px}.intro{font-size:14px;margin-left:auto;margin-right:auto}.facts{max-width:500px;margin-left:auto;margin-right:auto;text-align:left}.ingredient-strip{justify-content:center}.cta{margin:0 auto}.trust{justify-content:center}.details{width:calc(100% - 44px);margin-bottom:16px;text-align:center;flex-direction:column;gap:5px}}
+    @media(max-width:420px){.top{padding:0 16px}.wordmark{font-size:19px}.top-note{letter-spacing:.6px}.hero-img{width:92%;max-height:31vh}main{padding:17px 18px 18px}h1{font-size:32px}.intro{font-size:13px}.facts li{font-size:13px}.cta{font-size:15px;min-height:56px}.details{width:calc(100% - 36px)}}
+    @media(min-width:851px) and (max-height:760px){main{padding-top:20px;padding-bottom:16px}.hero-img{max-height:58vh;width:auto;max-width:100%}h1{font-size:42px}.intro{font-size:14px;margin-bottom:14px}.facts{gap:8px;margin-bottom:15px}.ingredient-strip{margin-bottom:15px}.trust{margin-top:14px;padding-top:12px}.details{margin-bottom:12px}}
   </style>
-  
-<style id="flowpages-editor-preview-chrome">html.flowpages-editor-preview #country-popup-modern,
-html.flowpages-editor-preview #cookie-popup-modern,
-html.flowpages-editor-preview #captcha-popup-modern,
-html.flowpages-editor-preview #age-verification-popup-modern,
-html.flowpages-editor-preview .popup-overlay,
-html.flowpages-editor-preview .gender-popup-overlay,
-html.flowpages-editor-preview #genderPopup,
-html.flowpages-editor-preview .discount-overlay-fullscreen,
-html.flowpages-editor-preview #discount-overlay,
-html.flowpages-editor-preview #page-blocker,
-html.flowpages-editor-preview .age-popup-overlay-modern,
-html.flowpages-editor-preview #overlay {
-  background: rgba(0, 0, 0, 0.12) !important;
-}</style><script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="32f88a21-edc7-4416-a45f-d3e0836a5745" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script>
-
-<!-- FLOWPAGES_TRACKING -->
-<!-- Flow Tracking: Cayvera [14/12] -->
+  <!-- Flow Tracking: Cayvera [29/12] -->
 <script src="https://flow-tracking-cdn-production.up.railway.app/v2/loader.js"
-        data-track="cdea9927-d8bd-46f0-be2e-de74d296ebd3"
+        data-track="be714393-f48f-4f23-85a0-c94eaa8840ca"
         data-endpoint="https://api.flowtrackingtool.com"
         data-cdn-base="https://flow-tracking-cdn-production.up.railway.app"
         data-api-base="https://api.flowtrackingtool.com"
-        data-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0cmFja0lkIjoiY2RlYTk5MjctZDhiZC00NmYwLWJlMmUtZGU3NGQyOTZlYmQzIiwiYXVkIjoiZmxvd3RyazplbWJlZCIsImlzcyI6ImZsb3d0cmsiLCJraWQiOiJjMDZlOGRiZGIyM2E1ZGI2IiwiaWF0IjoxNzk3Mjc4OTEwLCJleHAiOjE4Mjg4MTQ5MTB9.f6uQQDNWCOdLVRBrGdZyXmXXrYqPTP7bloCdOgJ_5Ds"
+        data-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0cmFja0lkIjoiYmU3MTQzOTMtZjQ4Zi00ZjIzLTg1YTAtYzk0ZWFhODg0MGNhIiwiYXVkIjoiZmxvd3RyazplbWJlZCIsImlzcyI6ImZsb3d0cmsiLCJraWQiOiI2Y2Y2MWI1ZTk1ZGRmZTI0IiwiaWF0IjoxNzk4NTU4NDYzLCJleHAiOjE4MzAwOTQ0NjN9.2hBfSXSx6GTwd6VV_pzRrDkVOJR4_H6YK5-OzPFWYjM"
         async crossorigin="anonymous"></script>
-<!-- /FLOWPAGES_TRACKING -->
-</head><body class="" bis_status="ok" bis_frame_id="1128" bis_body_id="fr_e2bsbvlapucdgqk7f876i5" bis_depth="0" bis_chainid="6" style="background-image: url('https://s3.eu-central-2.wasabisys.com/w.storage.screenshotapi.net/paid/getcayvera_com_uk_en_gb__7bb014c57851.png');" bis_label="style" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:1024,&quot;h&quot;:512,&quot;abs_x&quot;:476,&quot;abs_y&quot;:73}">
-  
-<!-- Country Selection Popup -->
-<div id="country-popup-modern" style="display: flex;" class="country-popup-visible-modern" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:1024,&quot;h&quot;:512,&quot;abs_x&quot;:476,&quot;abs_y&quot;:73}">
-  <a href="https://getcayvera.com/uk/en-GB/" class="country-popup-backdrop-link" target="_self" rel="noopener" aria-label="Select your Country" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:1024,&quot;h&quot;:512,&quot;abs_x&quot;:476,&quot;abs_y&quot;:73}"></a>
-  <div class="country-popup-container-modern" bis_size="{&quot;x&quot;:254,&quot;y&quot;:144,&quot;w&quot;:516,&quot;h&quot;:223,&quot;abs_x&quot;:730,&quot;abs_y&quot;:217}">
-    <div class="country-popup-content-modern" bis_size="{&quot;x&quot;:287,&quot;y&quot;:177,&quot;w&quot;:450,&quot;h&quot;:137,&quot;abs_x&quot;:763,&quot;abs_y&quot;:250}">
-      <h2 class="country-popup-title-modern" bis_size="{&quot;x&quot;:287,&quot;y&quot;:177,&quot;w&quot;:450,&quot;h&quot;:31,&quot;abs_x&quot;:763,&quot;abs_y&quot;:250}">Wählen Sie Ihre Sprache</h2>
-      <p class="country-popup-message-modern" bis_size="{&quot;x&quot;:287,&quot;y&quot;:220,&quot;w&quot;:450,&quot;h&quot;:20,&quot;abs_x&quot;:763,&quot;abs_y&quot;:293}">Choose your language / Choisissez votre langue / Kies uw taal</p>
-
-      <div class="country-flags-grid-modern" bis_size="{&quot;x&quot;:287,&quot;y&quot;:261,&quot;w&quot;:450,&quot;h&quot;:52,&quot;abs_x&quot;:763,&quot;abs_y&quot;:334}">
-        
-    <a href="https://www.earthwolftrack.com/32Z9NG21/25J39JQ7/" class="country-flag-item-modern" data-country-link="" data-country-code="FR" target="_self" rel="noopener" aria-label="France" bis_size="{&quot;x&quot;:322,&quot;y&quot;:265,&quot;w&quot;:45,&quot;h&quot;:45,&quot;abs_x&quot;:798,&quot;abs_y&quot;:338}">
-      <div class="flag-icon-modern" style="background-image: url('https://flagcdn.com/w320/fr.png');" bis_label="style" bis_size="{&quot;x&quot;:327,&quot;y&quot;:270,&quot;w&quot;:35,&quot;h&quot;:35,&quot;abs_x&quot;:803,&quot;abs_y&quot;:343}"></div>
-    </a>
-  
-    <a href="https://www.earthwolftrack.com/32Z9NG21/25J39JQ7/" class="country-flag-item-modern" data-country-link="" data-country-code="DE" target="_self" rel="noopener" aria-label="Germany" bis_size="{&quot;x&quot;:433,&quot;y&quot;:265,&quot;w&quot;:45,&quot;h&quot;:45,&quot;abs_x&quot;:909,&quot;abs_y&quot;:338}">
-      <div class="flag-icon-modern" style="background-image: url('https://flagcdn.com/w320/de.png');" bis_label="style" bis_size="{&quot;x&quot;:438,&quot;y&quot;:270,&quot;w&quot;:35,&quot;h&quot;:35,&quot;abs_x&quot;:914,&quot;abs_y&quot;:343}"></div>
-    </a>
-  
-    <a href="https://www.earthwolftrack.com/32Z9NG21/25J39JQ7/" class="country-flag-item-modern" data-country-link="" data-country-code="GB" target="_self" rel="noopener" aria-label="United Kingdom" bis_size="{&quot;x&quot;:545,&quot;y&quot;:265,&quot;w&quot;:45,&quot;h&quot;:45,&quot;abs_x&quot;:1021,&quot;abs_y&quot;:338}">
-      <div class="flag-icon-modern" style="background-image: url('https://flagcdn.com/w320/gb.png');" bis_label="style" bis_size="{&quot;x&quot;:550,&quot;y&quot;:270,&quot;w&quot;:35,&quot;h&quot;:35,&quot;abs_x&quot;:1026,&quot;abs_y&quot;:343}"></div>
-    </a>
-  
-    <a href="https://www.earthwolftrack.com/32Z9NG21/25J39JQ7/" class="country-flag-item-modern" data-country-link="" data-country-code="NL" target="_self" rel="noopener" aria-label="Netherlands" bis_size="{&quot;x&quot;:656,&quot;y&quot;:265,&quot;w&quot;:45,&quot;h&quot;:45,&quot;abs_x&quot;:1132,&quot;abs_y&quot;:338}">
-      <div class="flag-icon-modern" style="background-image: url('https://flagcdn.com/w320/nl.png');" bis_label="style" bis_size="{&quot;x&quot;:661,&quot;y&quot;:270,&quot;w&quot;:35,&quot;h&quot;:35,&quot;abs_x&quot;:1137,&quot;abs_y&quot;:343}"></div>
-    </a>
-  
-      </div>
-    </div>
-  </div>
+</head>
+<body>
+<div class="page">
+  <header class="top"><div class="wordmark">CAY<span>VERA</span></div><div class="top-note">Metabolic Daily · Nahrungsergänzung</div></header>
+  <main>
+    <section class="visual" aria-label="Cayvera Metabolic Daily Produktabbildung">
+      <img class="hero-img" src="https://assets.acthealthltd.com/shops/cayvera/website/index/hero.webp" alt="Cayvera Metabolic Daily – Flasche mit 30 Kapseln" fetchpriority="high">
+    </section>
+    <section class="content">
+      <div class="eyebrow">Eine einfache tägliche Routine</div>
+      <h1>Ein leichter täglicher Schritt für <em>deinen Alltag.</em></h1>
+      <p class="intro">Cayvera Metabolic Daily kombiniert Zink, Chrom und Cayenne in einer unkomplizierten Kapsel – als Ergänzung zu einer abwechslungsreichen Ernährung und einem aktiven Lebensstil.</p>
+      <ul class="facts">
+        <li><span class="check">✓</span><span><strong>Nur 1 Kapsel täglich</strong> – einfach mit Wasser einnehmen.</span></li>
+        <li><span class="check">✓</span><span><strong>Klare Inhaltsstoffangaben</strong> – die Mengen pro Kapsel sind transparent aufgeführt.</span></li>
+        <li><span class="check">✓</span><span><strong>30 Kapseln pro Flasche</strong> – eine Versorgung für 30 Tage.</span></li>
+      </ul>
+      <div class="ingredient-strip" aria-label="Inhaltsstoffe"><span class="ingredient">Zink · 13 mg</span><span class="ingredient">Chrom · 50 µg</span><span class="ingredient">Cayenne · 2,5 mg</span></div>
+      <a class="cta" href="https://www.earthwolftrack.com/32Z9NG21/25J39JQ7/" target="_blank" rel="noopener noreferrer">Cayvera jetzt entdecken <span class="arrow">→</span></a>
+      <p class="micro">Einmaliger Kauf · Keine Mitgliedschaft · Keine automatischen Nachbestellungen</p>
+      <div class="trust"><span><b>✓</b> 30-, 60- oder 90-Tage-Packungen</span><span><b>✓</b> Gratisversand bei 2 oder 3 Flaschen</span><span><b>✓</b> 60 Tage Bedenkzeit laut Anbieter</span></div>
+    </section>
+  </main>
+  <section class="details"><strong>Einfach in die tägliche Routine integrieren.</strong><small>Empfohlene Anwendung: 1 Kapsel täglich mit Wasser, vorzugsweise zum Frühstück. Die empfohlene Tagesdosis nicht überschreiten.</small></section>
+  <footer>Nahrungsergänzungsmittel sind kein Ersatz für eine abwechslungsreiche, ausgewogene Ernährung und eine gesunde Lebensweise. Außerhalb der Reichweite von Kindern aufbewahren. Bei Medikamenteneinnahme, Schwangerschaft, Stillzeit oder bestehenden Erkrankungen vor der Verwendung ärztlichen oder pharmazeutischen Rat einholen. Angaben gemäß Produktseite des Anbieters.</footer>
 </div>
-  
-<style type="text/css">
-  #country-popup-modern {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10000001;
-    padding: 20px;
-    box-sizing: border-box;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-
-  #country-popup-modern.country-popup-visible-modern {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .country-popup-container-modern {
-    background: white;
-    border-radius: 12px;
-    padding: 32px;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
-    animation: countryPopupSlideIn 0.3s ease-out;
-    max-width: 450px;
-    min-width: 320px;
-    width: 100%;
-    max-height: 90vh;
-    text-align: center;
-    position: relative;
-    border: 1px solid #e2e8f0;
-    z-index: 1;
-    transform: scale(0.95);
-    transition: transform 0.3s ease-out;
-    margin: auto;
-  }
-
-  #country-popup-modern.country-popup-visible-modern .country-popup-container-modern {
-    transform: scale(1);
-  }
-
-
-  .country-popup-backdrop-link {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: block;
-    z-index: 0;
-    background: transparent;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-
-  .country-popup-content-modern {
-    position: relative;
-    z-index: 1;
-  }
-
-  .country-popup-title-modern {
-    font-size: 24px;
-    font-weight: 600;
-    color: #1f2937;
-    margin: 0 0 12px 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  }
-
-  .country-popup-message-modern {
-    font-size: 15px;
-    color: #6b7280;
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.4;
-  }
-
-  .country-flags-grid-modern {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(45px, 1fr));
-    gap: 4px;
-    margin: 20px 0;
-    padding: 4px;
-    max-width: 100%;
-    justify-items: center;
-  }
-
-  .country-flag-item-modern {
-    width: 45px;
-    height: 45px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    text-decoration: none;
-  }
-
-  .country-flag-item-modern:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
-  }
-
-  .flag-icon-modern {
-    width: 35px;
-    height: 35px;
-    border-radius: 4px;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-  }
-
-  /* País selecionado ainda sem link: destacado apenas no preview da edição. */
-  html.flowpages-editor-preview .country-flag-pending-modern {
-    position: relative;
-    outline: 2px dashed #f59e0b;
-    outline-offset: 2px;
-  }
-
-  html.flowpages-editor-preview .country-flag-pending-modern::after {
-    content: "!";
-    position: absolute;
-    top: -6px;
-    right: -6px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: #f59e0b;
-    color: #1f2937;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 16px;
-    text-align: center;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  }
-
-  @keyframes countryPopupSlideIn {
-    from {
-      opacity: 0;
-      transform: scale(0.95) translateY(-20px);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-  }
-
-  @media (max-width: 768px) {
-    .country-popup-container-modern {
-      padding: 24px;
-      margin: 16px;
-      max-width: none;
-    }
-
-    .country-popup-title-modern {
-      font-size: 20px;
-    }
-
-    .country-flags-grid-modern {
-      gap: 12px;
-    }
-
-    .country-flag-item-modern {
-      width: 70px;
-      height: 70px;
-    }
-
-    .flag-icon-modern {
-      width: 50px;
-      height: 50px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .country-popup-container-modern {
-      padding: 20px;
-      margin: 12px;
-    }
-
-    .country-popup-title-modern {
-      font-size: 18px;
-    }
-
-    .country-popup-message-modern {
-      font-size: 14px;
-    }
-
-    .country-flags-grid-modern {
-      gap: 10px;
-    }
-
-    .country-flag-item-modern {
-      width: 65px;
-      height: 65px;
-    }
-
-    .flag-icon-modern {
-      width: 45px;
-      height: 45px;
-    }
-  }
-
-  
-/* Estilos personalizados pelo usuário */
-
-
-
-
-
-
-/* Cor do texto */
-
-
-/* Fonte */
-
-
-  
-</style>
-  <style id="flowpages-background-blur">
-#cookie-popup-modern,
-#country-popup-modern,
-#captcha-popup-modern,
-#age-verification-popup-modern,
-.gender-popup-overlay,
-.age-popup-overlay-modern,
-.discount-overlay-fullscreen,
-.popup-overlay {
-  -webkit-backdrop-filter: blur(3px) !important;
-  backdrop-filter: blur(3px) !important;
-}
-</style>
-  
-<script>
-(function(){
-  'use strict';
-
-  var BASE_URL = "https://getcayvera.com/uk/en-GB/";
-  var OWN_HREF_SELECTOR = "a[data-country-link]";
-  var clickFired = false;
-
-  function isEditorPreview(){
-    return document.documentElement.classList.contains('flowpages-editor-preview');
-  }
-
-
-  function flowMergeUrlParams(url, search) {
-    if (!url || url === '#') return url;
-    var params = String(search || '').replace(/^\?/, '');
-    if (!params) return url;
-    var hashAt = url.indexOf('#');
-    var base = hashAt === -1 ? url : url.slice(0, hashAt);
-    var hash = hashAt === -1 ? '' : url.slice(hashAt);
-    return base + (base.indexOf('?') === -1 ? '?' : '&') + params + hash;
-  }
-
-  function withParams(url){
-    return flowMergeUrlParams(url, new URLSearchParams(window.location.search).toString());
-  }
-
-  function closestFrom(target, selector){
-    if (!target || typeof target.closest !== 'function') return null;
-    return target.closest(selector);
-  }
-
-  var finalUrl = withParams(BASE_URL);
-
-  var fallbackLink = document.createElement('a');
-  fallbackLink.href = finalUrl;
-  fallbackLink.target = '_self';
-  fallbackLink.className = 'ratoeira-trackable';
-  fallbackLink.style.display = 'none';
-
-  function doRedirect(){
-    if (clickFired || isEditorPreview()) return;
-    clickFired = true;
-    fallbackLink.click();
-  }
-
-  function showPopup(){
-    var popup = document.getElementById("country-popup-modern");
-    if (!popup) return;
-    popup.style.display = 'flex';
-    if ("country-popup-visible-modern") popup.classList.add("country-popup-visible-modern");
-  }
-
-  function hasOwnHref(link){
-    if (!OWN_HREF_SELECTOR) return false;
-    var matches = link.matches || link.msMatchesSelector || link.webkitMatchesSelector;
-    if (!matches) return false;
-    try {
-      return matches.call(link, OWN_HREF_SELECTOR);
-    } catch (err) {
-      return false;
-    }
-  }
-
-  function bindAffiliateLinks(root){
-    var links = root.querySelectorAll('a[href]');
-    Array.prototype.forEach.call(links, function(link){
-      if (hasOwnHref(link)){
-        // Link por país: mantém o destino próprio, só herda os parâmetros da URL atual.
-        var own = link.getAttribute('href') || '';
-        link.href = own && own !== '#' ? withParams(own) : finalUrl;
-      } else {
-        link.href = finalUrl;
-      }
-      link.addEventListener('click', function(e){
-        if (isEditorPreview()){
-          e.preventDefault();
-          return;
-        }
-        clickFired = true;
-      });
-    });
-  }
-
-  function initPopup(){
-    document.body.appendChild(fallbackLink);
-    showPopup();
-    var popup = document.getElementById("country-popup-modern");
-    bindAffiliateLinks(popup || document);
-    
-  }
-
-  document.addEventListener('keydown', function(e){
-    if (clickFired) return;
-    if (e.key === 'Escape'){
-      doRedirect();
-      return;
-    }
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    if (closestFrom(document.activeElement, "a[href], button, input, select, textarea, [role=\"button\"]")) return;
-    doRedirect();
-  });
-
-  if (document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', initPopup);
-  } else {
-    initPopup();
-  }
-})();
-</script>
-  
-
-<a href="https://getcayvera.com/uk/en-GB/" target="_self" class="ratoeira-trackable" style="display: none;" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:476,&quot;abs_y&quot;:73}"></a></body></html>
+</body>
+</html>
